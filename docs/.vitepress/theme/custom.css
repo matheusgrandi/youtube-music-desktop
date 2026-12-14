@@ -132,6 +132,31 @@ a {
 .VPNavBarMenuLink.active {
   color: var(--paper) !important;
 }
+/* The Sponsor item, drawn as a small pill like GitHub's button. */
+.sponsor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background 0.2s ease;
+}
+.sponsor-pill:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+.sponsor-pill svg {
+  width: 14px;
+  height: 14px;
+  color: #f472b6;
+}
+.VPNavScreen .sponsor-pill {
+  height: auto;
+  padding: 0;
+  box-shadow: none;
+}
 .VPNavScreen {
   background: var(--ink) !important;
 }

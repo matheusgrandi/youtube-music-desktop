@@ -1,4 +1,5 @@
 import { defineConfig, type HeadConfig } from "vitepress";
+import { SPONSOR } from "./lib/platform";
 
 const SITE = "https://matheusgrandi.github.io/youtube-music-desktop/";
 const REPO = "https://github.com/matheusgrandi/youtube-music-desktop";
@@ -107,17 +108,17 @@ export default defineConfig({
       { text: "Download", link: "/download" },
       { text: "Install notes", link: "/install" },
       { text: "FAQ", link: "/faq" },
+      ...(SPONSOR
+        ? [
+            {
+              text: '<span class="sponsor-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20s-8-4.7-8-10.6A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.8C20 15.3 12 20 12 20z"/></svg>Sponsor</span>',
+              link: SPONSOR,
+              noIcon: true,
+            },
+          ]
+        : []),
     ],
-    socialLinks: [
-      { icon: "github", link: REPO },
-      {
-        icon: {
-          svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.4-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.6-7.5 10-7.5 10z"/></svg>',
-        },
-        link: "https://github.com/sponsors/matheusgrandi",
-        ariaLabel: "Sponsor this project",
-      },
-    ],
+    socialLinks: [{ icon: "github", link: REPO }],
     footer: {
       message:
         "MIT licensed. Not affiliated with or endorsed by Google or YouTube.",
