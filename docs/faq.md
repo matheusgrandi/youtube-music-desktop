@@ -1,0 +1,21 @@
+# FAQ
+
+## Is this an official YouTube app?
+
+No. It is an independent app that opens YouTube Music in a desktop window.
+
+## Why does my system warn me when I open it?
+
+The builds are not signed. See the [install notes](/install).
+
+## Do I have to sign in again after closing it?
+
+No. The session is stored on disk.
+
+## How do I update?
+
+The app tells you when a new release exists. Download it from the [download page](/download) and install it over the old one.
+
+## Where do I report a problem?
+
+Open an issue on [GitHub](https://github.com/matheusgrandi/youtube-music-desktop/issues).

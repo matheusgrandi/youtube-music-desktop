@@ -12,6 +12,9 @@
     "format": "biome format --write .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
     "package": "electron-vite build && electron-builder --publish never"
   },
   "devDependencies": {
@@ -22,6 +25,7 @@
     "electron-vite": "^6.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
+    "vitepress": "^1.6.4",
     "vitest": "^5.1.2"
   },
   "homepage": "https://github.com/matheusgrandi/youtube-music-desktop",
