@@ -17,15 +17,18 @@ Requires Node.js 22+ and [pnpm](https://pnpm.io).
 
 `pnpm install` also downloads the Electron binary (a postinstall step), so `pnpm dev` works right after cloning.
 
-| Task                                  | Command          |
-| ------------------------------------- | ---------------- |
-| Install dependencies                  | `pnpm install`   |
-| Run the app (opens music.youtube.com) | `pnpm dev`       |
-| Build                                 | `pnpm build`     |
-| Lint                                  | `pnpm lint`      |
-| Format                                | `pnpm format`    |
-| Typecheck                             | `pnpm typecheck` |
-| Unit tests                            | `pnpm test`      |
+| Task                                  | Command             |
+| ------------------------------------- | ------------------- |
+| Install dependencies                  | `pnpm install`      |
+| Run the app (opens music.youtube.com) | `pnpm dev`          |
+| Build                                 | `pnpm build`        |
+| Lint                                  | `pnpm lint`         |
+| Format                                | `pnpm format`       |
+| Typecheck                             | `pnpm typecheck`    |
+| Unit tests                            | `pnpm test`         |
+| Run the docs site locally             | `pnpm docs:dev`     |
+| Build the docs site                   | `pnpm docs:build`   |
+| Preview the built docs site           | `pnpm docs:preview` |
 
 Linter and formatter: [Biome](https://biomejs.dev) (one tool for both). Tests use [Vitest](https://vitest.dev).
 
