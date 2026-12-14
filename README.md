@@ -15,6 +15,8 @@ Work in progress: there is no release yet.
 
 Requires Node.js 22+ and [pnpm](https://pnpm.io).
 
+`pnpm install` also downloads the Electron binary (a postinstall step), so `pnpm dev` works right after cloning.
+
 | Task                                  | Command          |
 | ------------------------------------- | ---------------- |
 | Install dependencies                  | `pnpm install`   |
