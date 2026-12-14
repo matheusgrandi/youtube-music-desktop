@@ -1,0 +1,6 @@
+appId: com.example.youtube-music-desktop
+productName: YouTube Music Desktop
+directories:
+  output: dist
+files:
+  - out/**
