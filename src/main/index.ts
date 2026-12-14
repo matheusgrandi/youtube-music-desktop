@@ -5,6 +5,7 @@ import {
   shouldHideOnClose,
   shouldQuitOnWindowClosed,
 } from "./lifecycle";
+import { enableFeaturesValue } from "./media-session";
 import { createTrackNotifier } from "./notifications";
 import { connectPlayer } from "./player";
 import { SettingsStore, settingsPath } from "./settings";
@@ -14,6 +15,13 @@ import { MUSIC_URL, windowOptions } from "./window";
 import { resolveWindowBounds } from "./window-bounds";
 
 const SAVE_DELAY_MS = 500;
+
+// Must run before the app is ready: lets the page's Media Session drive the
+// system media keys and Now Playing controls.
+app.commandLine.appendSwitch(
+  "enable-features",
+  enableFeaturesValue(app.commandLine.getSwitchValue("enable-features")),
+);
 
 // Set on before-quit so closing the window during a quit is never intercepted.
 let quitting = false;
