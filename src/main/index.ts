@@ -1,6 +1,8 @@
 import { join } from "node:path";
 import { app, BrowserWindow } from "electron";
+import { createTrackNotifier } from "./notifications";
 import { connectPlayer } from "./player";
+import { SettingsStore, settingsPath } from "./settings";
 import { createTray } from "./tray";
 import { showUpdateNoticeIfNewer } from "./update-notice";
 import { MUSIC_URL, windowOptions } from "./window";
@@ -18,6 +20,8 @@ function createWindow(): void {
   const player = connectPlayer(win);
   const tray = createTray(win, (command) => player.send(command));
   player.onState((state) => tray.update(state));
+  const settings = new SettingsStore(settingsPath(app.getPath("userData")));
+  player.onState(createTrackNotifier(() => settings.get("notifications")));
   // The tray is bound to this window; drop it so a re-created window gets one.
   win.on("closed", () => tray.destroy());
   void win.loadURL(MUSIC_URL);
