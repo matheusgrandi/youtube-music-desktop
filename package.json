@@ -1,6 +1,6 @@
 {
   "name": "youtube-music-desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Desktop app for YouTube Music",
   "private": true,
   "license": "MIT",
@@ -31,7 +31,7 @@
   },
   "homepage": "https://github.com/matheusgrandi/youtube-music-desktop",
   "author": {
-    "name": "YouTube Music Desktop contributors",
-    "email": "noreply@example.com"
+    "name": "matheusgrandi",
+    "url": "https://github.com/matheusgrandi"
   }
 }

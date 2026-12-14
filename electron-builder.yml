@@ -1,6 +1,6 @@
-appId: com.example.youtube-music-desktop
+appId: io.github.matheusgrandi.youtubemusicdesktop
 productName: YouTube Music Desktop
-copyright: Copyright © 2026 YouTube Music Desktop
+copyright: Copyright © 2026 matheusgrandi
 directories:
   output: dist
   buildResources: build
@@ -24,7 +24,7 @@ linux:
   target: [AppImage, deb]
   icon: build/icon.png
   category: AudioVideo
-  maintainer: YouTube Music Desktop contributors
+  maintainer: matheusgrandi (https://github.com/matheusgrandi)
 publish:
   provider: github
   owner: matheusgrandi
