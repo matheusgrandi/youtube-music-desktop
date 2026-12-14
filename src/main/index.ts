@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { app, BrowserWindow } from "electron";
 import { connectPlayer } from "./player";
+import { createTray } from "./tray";
 import { showUpdateNoticeIfNewer } from "./update-notice";
 import { MUSIC_URL, windowOptions } from "./window";
 
@@ -14,7 +15,11 @@ function createWindow(): void {
       preload: join(__dirname, "../preload/index.js"),
     },
   });
-  connectPlayer(win);
+  const player = connectPlayer(win);
+  const tray = createTray(win, (command) => player.send(command));
+  player.onState((state) => tray.update(state));
+  // The tray is bound to this window; drop it so a re-created window gets one.
+  win.on("closed", () => tray.destroy());
   void win.loadURL(MUSIC_URL);
 }
 
