@@ -48,6 +48,7 @@ function iconPath(): string {
 
 export interface TrayHandle {
   update(state: PlayerState | null): void;
+  destroy(): void;
 }
 
 export function createTray(
@@ -77,5 +78,5 @@ export function createTray(
   };
   tray.on("click", actions.showWindow);
   update(null);
-  return { update };
+  return { update, destroy: () => tray.destroy() };
 }

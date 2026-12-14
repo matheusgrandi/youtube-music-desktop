@@ -18,6 +18,8 @@ function createWindow(): void {
   const player = connectPlayer(win);
   const tray = createTray(win, (command) => player.send(command));
   player.onState((state) => tray.update(state));
+  // The tray is bound to this window; drop it so a re-created window gets one.
+  win.on("closed", () => tray.destroy());
   void win.loadURL(MUSIC_URL);
 }
 
