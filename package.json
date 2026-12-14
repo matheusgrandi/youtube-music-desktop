@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Desktop app for YouTube Music",
   "private": true,
+  "license": "MIT",
   "main": "./out/main/index.js",
   "scripts": {
     "postinstall": "install-electron",
