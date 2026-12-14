@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { app, BrowserWindow, Menu, screen } from "electron";
+import { APP_ID } from "./app-id";
 import {
   loginItemSettings,
   shouldHideOnClose,
@@ -138,6 +139,7 @@ function saveBoundsOnChange(win: BrowserWindow, settings: SettingsStore): void {
 }
 
 app.whenReady().then(() => {
+  if (process.platform === "win32") app.setAppUserModelId(APP_ID);
   const settings = getSettings();
   applyLaunchAtLogin(settings.get("launchAtLogin"));
   settings.onChange("launchAtLogin", applyLaunchAtLogin);
