@@ -4,6 +4,8 @@ The installers are not signed with a paid developer certificate, so each system 
 
 ## macOS (Gatekeeper)
 
+The macOS download is a universal build and runs natively on both Apple Silicon and Intel Macs.
+
 1. Open the `.dmg` and drag the app to **Applications**.
 2. Try to open the app. macOS says it cannot verify the developer.
 3. Open **System Settings → Privacy & Security**, scroll to the Security section and click **Open Anyway** next to the app's name, then confirm.

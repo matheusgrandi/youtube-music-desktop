@@ -8,6 +8,10 @@ No. It is an independent app that opens YouTube Music in a desktop window.
 
 The builds are not signed. See the [install notes](/install).
 
+## Does it run on Apple Silicon and Intel Macs?
+
+Yes. The macOS build is universal: one `.dmg` runs natively on both Apple Silicon and Intel Macs.
+
 ## Do I have to sign in again after closing it?
 
 No. The session is stored on disk.
