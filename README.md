@@ -15,15 +15,15 @@ Work in progress: there is no release yet.
 
 Requires Node.js 22+ and [pnpm](https://pnpm.io).
 
-| Task | Command |
-| --- | --- |
-| Install dependencies | `pnpm install` |
-| Run the app (opens music.youtube.com) | `pnpm dev` |
-| Build | `pnpm build` |
-| Lint | `pnpm lint` |
-| Format | `pnpm format` |
-| Typecheck | `pnpm typecheck` |
-| Unit tests | `pnpm test` |
+| Task                                  | Command          |
+| ------------------------------------- | ---------------- |
+| Install dependencies                  | `pnpm install`   |
+| Run the app (opens music.youtube.com) | `pnpm dev`       |
+| Build                                 | `pnpm build`     |
+| Lint                                  | `pnpm lint`      |
+| Format                                | `pnpm format`    |
+| Typecheck                             | `pnpm typecheck` |
+| Unit tests                            | `pnpm test`      |
 
 Linter and formatter: [Biome](https://biomejs.dev) (one tool for both). Tests use [Vitest](https://vitest.dev).
 
