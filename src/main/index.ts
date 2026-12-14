@@ -1,5 +1,10 @@
 import { join } from "node:path";
 import { app, BrowserWindow, screen } from "electron";
+import {
+  loginItemSettings,
+  shouldHideOnClose,
+  shouldQuitOnWindowClosed,
+} from "./lifecycle";
 import { createTrackNotifier } from "./notifications";
 import { connectPlayer } from "./player";
 import { SettingsStore, settingsPath } from "./settings";
@@ -10,8 +15,24 @@ import { resolveWindowBounds } from "./window-bounds";
 
 const SAVE_DELAY_MS = 500;
 
+// Set on before-quit so closing the window during a quit is never intercepted.
+let quitting = false;
+app.on("before-quit", () => {
+  quitting = true;
+});
+
+let settingsStore: SettingsStore | undefined;
+function getSettings(): SettingsStore {
+  settingsStore ??= new SettingsStore(settingsPath(app.getPath("userData")));
+  return settingsStore;
+}
+
+function applyLaunchAtLogin(launchAtLogin: boolean): void {
+  app.setLoginItemSettings(loginItemSettings(launchAtLogin));
+}
+
 function createWindow(): void {
-  const settings = new SettingsStore(settingsPath(app.getPath("userData")));
+  const settings = getSettings();
   const bounds = resolveWindowBounds(
     settings.get("windowBounds"),
     screen.getAllDisplays().map((d) => d.workArea),
@@ -33,6 +54,17 @@ function createWindow(): void {
   player.onState(createTrackNotifier(() => settings.get("notifications")));
   if (settings.get("windowMaximized")) win.maximize();
   saveBoundsOnChange(win, settings);
+  win.on("close", (event) => {
+    if (
+      shouldHideOnClose({
+        closeToTray: settings.get("closeToTray"),
+        quitting,
+      })
+    ) {
+      event.preventDefault();
+      win.hide();
+    }
+  });
   // The tray is bound to this window; drop it so a re-created window gets one.
   win.on("closed", () => tray.destroy());
   void win.loadURL(MUSIC_URL);
@@ -60,6 +92,9 @@ function saveBoundsOnChange(win: BrowserWindow, settings: SettingsStore): void {
 }
 
 app.whenReady().then(() => {
+  const settings = getSettings();
+  applyLaunchAtLogin(settings.get("launchAtLogin"));
+  settings.onChange("launchAtLogin", applyLaunchAtLogin);
   createWindow();
   void showUpdateNoticeIfNewer().catch(() => {});
   app.on("activate", () => {
@@ -68,5 +103,9 @@ app.whenReady().then(() => {
 });
 
 app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") app.quit();
+  if (
+    shouldQuitOnWindowClosed(getSettings().get("closeToTray")) ||
+    process.platform !== "darwin"
+  )
+    app.quit();
 });
