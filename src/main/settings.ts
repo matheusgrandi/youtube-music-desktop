@@ -13,6 +13,7 @@ export interface Settings {
   launchAtLogin: boolean;
   notifications: boolean;
   windowBounds: WindowBounds | null;
+  windowMaximized: boolean;
 }
 
 export const defaultSettings: Readonly<Settings> = {
@@ -20,6 +21,7 @@ export const defaultSettings: Readonly<Settings> = {
   launchAtLogin: false,
   notifications: true,
   windowBounds: null,
+  windowMaximized: false,
 };
 
 export type SettingsListener<K extends keyof Settings> = (
@@ -52,6 +54,8 @@ function sanitize(raw: unknown): Settings {
     result.launchAtLogin = r.launchAtLogin;
   if (typeof r.notifications === "boolean")
     result.notifications = r.notifications;
+  if (typeof r.windowMaximized === "boolean")
+    result.windowMaximized = r.windowMaximized;
   if (isBounds(r.windowBounds)) {
     const { x, y, width, height } = r.windowBounds;
     result.windowBounds = { x, y, width, height };
