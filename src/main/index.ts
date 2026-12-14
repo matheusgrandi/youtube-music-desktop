@@ -1,17 +1,27 @@
 import { join } from "node:path";
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, screen } from "electron";
 import { createTrackNotifier } from "./notifications";
 import { connectPlayer } from "./player";
 import { SettingsStore, settingsPath } from "./settings";
 import { createTray } from "./tray";
 import { showUpdateNoticeIfNewer } from "./update-notice";
 import { MUSIC_URL, windowOptions } from "./window";
+import { resolveWindowBounds } from "./window-bounds";
+
+const SAVE_DELAY_MS = 500;
 
 function createWindow(): void {
+  const settings = new SettingsStore(settingsPath(app.getPath("userData")));
+  const bounds = resolveWindowBounds(
+    settings.get("windowBounds"),
+    screen.getAllDisplays().map((d) => d.workArea),
+    windowOptions,
+  );
   // No `partition` is set, so the default session is used. It is persisted
   // under the app's userData folder, which keeps the Google sign-in.
   const win = new BrowserWindow({
     ...windowOptions,
+    ...bounds,
     webPreferences: {
       ...windowOptions.webPreferences,
       preload: join(__dirname, "../preload/index.js"),
@@ -20,11 +30,33 @@ function createWindow(): void {
   const player = connectPlayer(win);
   const tray = createTray(win, (command) => player.send(command));
   player.onState((state) => tray.update(state));
-  const settings = new SettingsStore(settingsPath(app.getPath("userData")));
   player.onState(createTrackNotifier(() => settings.get("notifications")));
+  if (settings.get("windowMaximized")) win.maximize();
+  saveBoundsOnChange(win, settings);
   // The tray is bound to this window; drop it so a re-created window gets one.
   win.on("closed", () => tray.destroy());
   void win.loadURL(MUSIC_URL);
+}
+
+// Saves the normal (not maximized) bounds and the maximized flag, debounced
+// while the user drags or resizes.
+function saveBoundsOnChange(win: BrowserWindow, settings: SettingsStore): void {
+  let timer: NodeJS.Timeout | undefined;
+  const save = () => {
+    clearTimeout(timer);
+    if (win.isDestroyed() || win.isMinimized() || win.isFullScreen()) return;
+    settings.set("windowMaximized", win.isMaximized());
+    settings.set("windowBounds", win.getNormalBounds());
+  };
+  const schedule = () => {
+    clearTimeout(timer);
+    timer = setTimeout(save, SAVE_DELAY_MS);
+  };
+  win.on("resize", schedule);
+  win.on("move", schedule);
+  win.on("maximize", schedule);
+  win.on("unmaximize", schedule);
+  win.on("close", save);
 }
 
 app.whenReady().then(() => {
