@@ -19,10 +19,18 @@
     ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 }
-.VPSwitchAppearance,
 .VPNavBarAppearance,
-.VPNavScreenAppearance {
-  display: none !important;
+.VPNavScreenAppearance,
+.VPNavBar .VPSwitchAppearance {
+  display: none;
+}
+/* The home page has its own top bar; hide VitePress's navbar there. */
+.Layout:has(.home) .VPNav,
+.Layout:has(.home) .VPLocalNav {
+  display: none;
+}
+.Layout:has(.home) .VPContent {
+  padding-top: 0;
 }
 :focus-visible {
   outline: 2px solid var(--accent);
