@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { app, BrowserWindow } from "electron";
+import { connectPlayer } from "./player";
 import { showUpdateNoticeIfNewer } from "./update-notice";
 import { MUSIC_URL, windowOptions } from "./window";
 
@@ -13,6 +14,7 @@ function createWindow(): void {
       preload: join(__dirname, "../preload/index.js"),
     },
   });
+  connectPlayer(win);
   void win.loadURL(MUSIC_URL);
 }
 
