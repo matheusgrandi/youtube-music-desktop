@@ -1,0 +1,13 @@
+# Software factory (runs the work on this repo; not part of the app)
+.repos/
+.worktrees/
+.dispatcher/
+config.yml
+RULES.md
+.factory-version
+projects/
+tasks/
+
+# Dependencies and OS files
+node_modules/
+.DS_Store
