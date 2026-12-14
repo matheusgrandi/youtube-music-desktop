@@ -11,6 +11,8 @@ Planned for the first release:
 
 Work in progress: there is no release yet.
 
+This is an unofficial project. It is not affiliated with or endorsed by Google or YouTube.
+
 ## Development
 
 Requires Node.js 22+ and [pnpm](https://pnpm.io).
@@ -33,3 +35,11 @@ Requires Node.js 22+ and [pnpm](https://pnpm.io).
 Linter and formatter: [Biome](https://biomejs.dev) (one tool for both). Tests use [Vitest](https://vitest.dev).
 
 The window uses Electron's default session, which is stored on disk, so a Google sign-in survives restarts.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
