@@ -8,7 +8,9 @@ files:
   - out/**
 artifactName: ${name}-${version}-${os}-${arch}.${ext}
 mac:
-  target: dmg
+  target:
+    - target: dmg
+      arch: [universal]
   icon: build/icon.png
   category: public.app-category.music
   identity: null
