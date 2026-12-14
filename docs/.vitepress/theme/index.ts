@@ -1,5 +1,5 @@
 import type { Theme } from "vitepress";
-import DefaultTheme from "vitepress/theme";
+import DefaultTheme from "vitepress/theme-without-fonts";
 import DownloadLinks from "../components/DownloadLinks.vue";
 import Home from "../components/Home.vue";
 import "./custom.css";

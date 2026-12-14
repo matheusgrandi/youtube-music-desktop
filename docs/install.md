@@ -1,3 +1,8 @@
+---
+title: Install notes
+description: "How to open the unsigned YouTube Music Desktop builds the first time: macOS Gatekeeper, Windows SmartScreen, and Linux AppImage or .deb."
+---
+
 # Install notes
 
 The installers are not signed with a paid developer certificate, so each system shows a warning on first launch. The steps below get past it. Only do this for files you downloaded from the [official releases](https://github.com/matheusgrandi/youtube-music-desktop/releases/latest).

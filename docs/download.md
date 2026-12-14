@@ -1,7 +1,11 @@
+---
+title: Download
+description: "Download YouTube Music Desktop for macOS (one universal build for Apple Silicon and Intel), Windows and Linux (AppImage or .deb). Free and open source."
+aside: false
+---
+
 # Download
 
-Pick the installer for your system. Every link points to the latest release.
+Every link points to the latest release. Pick the file for your system.
 
 <DownloadLinks />
-
-The builds are not code-signed, so your system may warn you the first time you open them. See the [install notes](/install) for what to do.

@@ -1,418 +1,198 @@
-:root {
-  --ink: #fafafa;
-  --muted: #a1a1aa;
-  --line: rgba(255, 255, 255, 0.1);
-  --accent: #7dd3fc;
-  --vp-c-bg: #050505;
-  --vp-c-bg-alt: #0a0a0a;
-  --vp-c-bg-soft: #0f0f0f;
-  --vp-c-bg-elv: #0f0f0f;
-  --vp-c-text-1: #fafafa;
-  --vp-c-text-2: #a1a1aa;
-  --vp-c-text-3: #8b8b94;
-  --vp-c-divider: rgba(255, 255, 255, 0.1);
-  --vp-c-gutter: rgba(255, 255, 255, 0.06);
-  --vp-c-brand-1: #e4e4e7;
-  --vp-c-brand-2: #fafafa;
-  --vp-c-brand-3: #fafafa;
-  --vp-font-family-base:
-    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+/* biome-ignore-all lint/complexity/noImportantStyles: these rules override the VitePress default theme's scoped component styles. */
+
+/* Fonts are self-hosted from docs/public/fonts (SIL Open Font License, see
+   the OFL-*.txt files there). The two used above the fold are preloaded in
+   config.mts. */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/youtube-music-desktop/fonts/newsreader.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/youtube-music-desktop/fonts/newsreader-italic.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/youtube-music-desktop/fonts/geist.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/youtube-music-desktop/fonts/geist-mono.woff2") format("woff2");
+}
+
+/* Tokens. The page itself stays monochrome: the only colour comes from the
+   album art in the illustrations. */
+:root,
+:root.dark {
+  --ink: #09090b;
+  --ink-2: #111114;
+  --ink-3: #18181b;
+  --line: rgb(255 255 255 / 0.08);
+  --line-2: rgb(255 255 255 / 0.16);
+  --paper: #f4f4f5;
+  --mist: #a1a1aa;
+  --dim: #7a7a85;
+
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans:
+    "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --vp-c-bg: var(--ink);
+  --vp-c-bg-alt: #0c0c0e;
+  --vp-c-bg-soft: var(--ink-2);
+  --vp-c-bg-elv: var(--ink-2);
+  --vp-c-text-1: var(--paper);
+  --vp-c-text-2: var(--mist);
+  --vp-c-text-3: var(--dim);
+  --vp-c-divider: var(--line);
+  --vp-c-gutter: var(--line);
+  --vp-c-border: var(--line-2);
+  --vp-c-brand-1: var(--paper);
+  --vp-c-brand-2: #fff;
+  --vp-c-brand-3: var(--paper);
+  --vp-c-brand-soft: rgb(255 255 255 / 0.08);
+  --vp-c-default-soft: rgb(255 255 255 / 0.06);
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-mono);
+  --vp-nav-bg-color: rgb(9 9 11 / 0.72);
+  --vp-code-block-bg: var(--ink-2);
+  --vp-code-bg: rgb(255 255 255 / 0.07);
+  --vp-code-color: var(--paper);
+}
+
+html,
+body {
+  background: var(--ink);
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection {
+  background: rgb(255 255 255 / 0.22);
+}
+:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+a {
+  text-decoration: none;
+}
+
+/* Navigation bar */
 .VPNavBarAppearance,
 .VPNavScreenAppearance,
 .VPNavBar .VPSwitchAppearance {
   display: none;
 }
-/* The home page has its own top bar; hide VitePress's navbar there. */
-.Layout:has(.home) .VPNav,
-.Layout:has(.home) .VPLocalNav {
-  display: none;
-}
-.Layout:has(.home) .VPContent {
-  padding-top: 0;
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-.dl-list {
-  padding-left: 1.2rem;
-}
-
-/* Home */
-.home {
-  color: var(--ink);
-  background: #050505;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-.home a {
-  color: inherit;
-  text-decoration: none;
-}
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 18px 24px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 15px;
-}
-.brand img {
-  border-radius: 7px;
-}
-.topbar nav {
-  display: flex;
-  gap: 20px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.topbar nav a:hover {
-  color: var(--ink);
-}
-.hero {
-  position: relative;
-  text-align: center;
-  padding: 88px 24px 48px;
-  max-width: 880px;
-  margin: 0 auto;
-}
-.glow {
-  position: absolute;
-  inset: -80px -20% auto;
-  height: 520px;
-  background: radial-gradient(
-    ellipse at 50% 30%,
-    rgba(125, 211, 252, 0.14),
-    rgba(255, 255, 255, 0.04) 40%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-.hero > *:not(.glow) {
-  position: relative;
-  z-index: 1;
-}
-.hero h1 {
-  font-size: clamp(2.5rem, 8vw, 4.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  font-weight: 600;
-  margin: 0;
-  background: linear-gradient(180deg, #fff, #a1a1aa);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.sub {
-  color: var(--muted);
-  font-size: 1.1rem;
-  max-width: 520px;
-  margin: 24px auto 32px;
-  line-height: 1.6;
-}
-.btn-primary {
-  display: inline-block;
-  background: #fafafa;
-  color: #050505 !important;
-  font-weight: 600;
-  padding: 12px 24px;
-  border-radius: 999px;
-  transition: background 0.15s;
-}
-.btn-primary:hover {
-  background: #d4d4d8;
-}
-.dl-meta {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 14px;
-}
-.dl-meta a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.stage {
-  max-width: 960px;
-  margin: 24px auto 0;
-  padding: 0 24px;
-  position: relative;
-}
-.window {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #0c0c0e;
-  overflow: hidden;
-  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
-}
-.chrome {
-  display: flex;
-  gap: 7px;
-  padding: 12px 14px;
+.VPNavBar {
+  background: var(--vp-nav-bg-color) !important;
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
   border-bottom: 1px solid var(--line);
 }
-.chrome i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
+.VPNavBar .content-body,
+.VPNavBar .title,
+.VPNavBar .divider {
+  background: transparent !important;
 }
-.win-body {
-  display: flex;
-  min-height: 280px;
+.VPNavBar .divider-line {
+  display: none;
 }
-.side {
-  width: 28%;
-  border-right: 1px solid var(--line);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--muted);
+.VPNavBarTitle .title {
+  font-size: 15px;
+  font-weight: 500;
+  border: 0 !important;
 }
-.side b {
-  color: var(--ink);
+.VPNavBarTitle .logo {
+  height: 26px;
+  margin-right: 10px;
+}
+.VPNavBarMenuLink {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--mist) !important;
+}
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--paper) !important;
+}
+.VPNavScreen {
+  background: var(--ink) !important;
+}
+
+/* Documentation pages */
+.vp-doc h1 {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-size: clamp(44px, 6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.vp-doc h2 {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.vp-doc h3 {
   font-weight: 500;
 }
-.main {
-  flex: 1;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.vp-doc p,
+.vp-doc li {
+  color: var(--mist);
 }
-.art,
-.mini {
-  background: linear-gradient(135deg, #38bdf8, #6366f1 55%, #a855f7);
+.vp-doc strong {
+  color: var(--paper);
+  font-weight: 500;
 }
-.art {
-  width: 140px;
-  height: 140px;
-  border-radius: 10px;
-}
-.trk strong,
-.menu strong,
-.toast strong {
-  display: block;
-  font-weight: 600;
-}
-.trk span,
-.menu span,
-.toast span {
-  color: var(--muted);
-  font-size: 13px;
-}
-.queue {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: auto;
-}
-.row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.row em {
-  width: 26px;
-  height: 26px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.08);
-}
-.row u {
-  height: 8px;
-  width: 40%;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-}
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--line);
-}
-.bar .mini {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  flex: none;
-}
-.bar small {
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
-}
-.prog {
-  flex: 1;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 2px;
-}
-.prog div {
-  width: 36%;
-  height: 100%;
-  background: var(--ink);
-  border-radius: 2px;
-}
-.minis {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-.menu,
-.toast {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #0c0c0e;
-  padding: 14px 16px;
-  min-width: 220px;
-}
-.menu small {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
-}
-.ctl {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  margin-top: 12px;
-}
-.toast {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.toast .mini {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  flex: none;
-}
-
-.features {
-  max-width: 1080px;
-  margin: 120px auto 0;
-  padding: 0 24px;
-}
-.features h2 {
-  text-align: center;
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  border: 0;
-  margin: 0 0 40px;
-  padding: 0;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-}
-.card {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 24px;
-  background: rgba(255, 255, 255, 0.02);
-}
-.card svg {
-  color: var(--accent);
-}
-.card h3 {
-  margin: 16px 0 8px;
-  font-size: 16px;
-  font-weight: 600;
-}
-.card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-.callout {
-  max-width: 720px;
-  margin: 80px auto 0;
-  padding: 18px 22px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-.callout p {
-  margin: 0;
-}
-.callout strong {
-  color: var(--ink);
-}
-.callout a,
-.home footer a:hover {
+.vp-doc a {
+  color: var(--paper);
+  font-weight: 400;
   text-decoration: underline;
+  text-decoration-color: var(--line-2);
   text-underline-offset: 3px;
-  color: var(--ink);
+  transition: text-decoration-color 0.2s ease;
 }
-.home footer {
-  max-width: 1080px;
-  margin: 100px auto 0;
-  padding: 28px 24px 48px;
-  border-top: 1px solid var(--line);
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
+.vp-doc a:hover {
+  color: var(--paper);
+  text-decoration-color: var(--paper);
 }
-.home footer p {
-  margin: 0;
+.vp-doc :not(pre) > code {
+  font-size: 0.86em;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.vp-doc div[class*="language-"] {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
+/* Footer on documentation pages */
+.VPFooter {
+  border-top: 1px solid var(--line) !important;
 }
-.reveal.in {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .btn-primary {
-    transition: none;
-  }
-}
-@media (max-width: 600px) {
-  .side {
-    display: none;
-  }
-  .hero {
-    padding-top: 56px;
-  }
-  .topbar nav {
-    gap: 14px;
-  }
+.VPFooter .message,
+.VPFooter .copyright {
+  font-size: 13px;
+  color: var(--dim);
 }

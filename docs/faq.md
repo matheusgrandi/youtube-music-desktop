@@ -1,3 +1,8 @@
+---
+title: FAQ
+description: "Answers about YouTube Music Desktop: whether it is official, staying signed in, updates, Apple Silicon and Intel Macs, and where to report a problem."
+---
+
 # FAQ
 
 ## Is this an official YouTube app?
