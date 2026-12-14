@@ -15,6 +15,11 @@ export function detectPlatform(
   return "unknown";
 }
 
+export const REPO = "https://github.com/matheusgrandi/youtube-music-desktop";
+// Set to null to hide every donation link on the site.
+export const SPONSOR: string | null =
+  "https://github.com/sponsors/matheusgrandi";
+
 export const RELEASES =
   "https://github.com/matheusgrandi/youtube-music-desktop/releases/latest";
 export const API =

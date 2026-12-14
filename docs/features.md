@@ -1,3 +1,8 @@
+---
+title: Features
+description: "What YouTube Music Desktop does: media keys and Now Playing, a menu bar player, track notifications, close to tray, launch at login and update notices."
+---
+
 # Features
 
 - **Full YouTube Music** in a desktop window, loaded from music.youtube.com.
