@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { app, BrowserWindow } from "electron";
+import { showUpdateNoticeIfNewer } from "./update-notice";
 import { MUSIC_URL, windowOptions } from "./window";
 
 function createWindow(): void {
@@ -17,6 +18,7 @@ function createWindow(): void {
 
 app.whenReady().then(() => {
   createWindow();
+  void showUpdateNoticeIfNewer().catch(() => {});
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
