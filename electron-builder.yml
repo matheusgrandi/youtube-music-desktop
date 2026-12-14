@@ -27,3 +27,6 @@ publish:
   provider: github
   owner: matheusgrandi
   repo: youtube-music-desktop
+extraResources:
+  - from: resources
+    to: resources
