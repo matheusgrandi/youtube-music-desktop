@@ -19,6 +19,7 @@ export interface TrayActions {
 export function buildTrayTemplate(
   state: PlayerState | null,
   actions: TrayActions,
+  settingsItems: MenuItemConstructorOptions[] = [],
 ): MenuItemConstructorOptions[] {
   const track: MenuItemConstructorOptions = state
     ? { label: `${state.title} – ${state.artist}`, enabled: false }
@@ -33,6 +34,12 @@ export function buildTrayTemplate(
     { label: "Next", click: () => actions.command("next") },
     { label: "Previous", click: () => actions.command("previous") },
     { type: "separator" },
+    ...(settingsItems.length
+      ? [
+          { label: "Settings", submenu: settingsItems },
+          { type: "separator" as const },
+        ]
+      : []),
     { label: "Show window", click: () => actions.showWindow() },
     { label: "Quit", click: () => actions.quit() },
   ];
@@ -48,12 +55,15 @@ function iconPath(): string {
 
 export interface TrayHandle {
   update(state: PlayerState | null): void;
+  /** Rebuilds the menu with the latest settings. */
+  refresh(): void;
   destroy(): void;
 }
 
 export function createTray(
   win: BrowserWindow,
   send: (command: PlayerCommand) => void,
+  getSettingsItems: () => MenuItemConstructorOptions[] = () => [],
 ): TrayHandle {
   const image = nativeImage.createFromPath(iconPath());
   if (process.platform === "darwin") image.setTemplateImage(true);
@@ -68,15 +78,23 @@ export function createTray(
     },
     quit: () => app.quit(),
   };
+  let current: PlayerState | null = null;
   const update = (state: PlayerState | null): void => {
+    current = state;
     tray.setToolTip(
       state ? `${state.title} – ${state.artist}` : "Nothing playing",
     );
     tray.setContextMenu(
-      Menu.buildFromTemplate(buildTrayTemplate(state, actions)),
+      Menu.buildFromTemplate(
+        buildTrayTemplate(state, actions, getSettingsItems()),
+      ),
     );
   };
   tray.on("click", actions.showWindow);
   update(null);
-  return { update, destroy: () => tray.destroy() };
+  return {
+    update,
+    refresh: () => update(current),
+    destroy: () => tray.destroy(),
+  };
 }

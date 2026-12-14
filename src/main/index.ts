@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { app, BrowserWindow, screen } from "electron";
+import { app, BrowserWindow, Menu, screen } from "electron";
 import {
   loginItemSettings,
   shouldHideOnClose,
@@ -9,6 +9,11 @@ import { enableFeaturesValue } from "./media-session";
 import { createTrackNotifier } from "./notifications";
 import { connectPlayer } from "./player";
 import { SettingsStore, settingsPath } from "./settings";
+import {
+  buildAppMenuTemplate,
+  buildSettingsItems,
+  MENU_SETTING_KEYS,
+} from "./settings-menu";
 import { createTray } from "./tray";
 import { showUpdateNoticeIfNewer } from "./update-notice";
 import { MUSIC_URL, windowOptions } from "./window";
@@ -39,6 +44,31 @@ function applyLaunchAtLogin(launchAtLogin: boolean): void {
   app.setLoginItemSettings(loginItemSettings(launchAtLogin));
 }
 
+function settingsItems() {
+  const settings = getSettings();
+  return buildSettingsItems(settings.getAll(), (key, value) =>
+    settings.set(key, value),
+  );
+}
+
+// Subscribes to every menu-backed setting; returns a function that unsubscribes.
+function onMenuSettingsChange(listener: () => void): () => void {
+  const offs = MENU_SETTING_KEYS.map((key) =>
+    getSettings().onChange(key, listener),
+  );
+  return () => {
+    for (const off of offs) off();
+  };
+}
+
+function setAppMenu(): void {
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate(
+      buildAppMenuTemplate(settingsItems(), process.platform),
+    ),
+  );
+}
+
 function createWindow(): void {
   const settings = getSettings();
   const bounds = resolveWindowBounds(
@@ -57,7 +87,12 @@ function createWindow(): void {
     },
   });
   const player = connectPlayer(win);
-  const tray = createTray(win, (command) => player.send(command));
+  const tray = createTray(
+    win,
+    (command) => player.send(command),
+    settingsItems,
+  );
+  const offMenuSettings = onMenuSettingsChange(tray.refresh);
   player.onState((state) => tray.update(state));
   player.onState(createTrackNotifier(() => settings.get("notifications")));
   if (settings.get("windowMaximized")) win.maximize();
@@ -74,7 +109,10 @@ function createWindow(): void {
     }
   });
   // The tray is bound to this window; drop it so a re-created window gets one.
-  win.on("closed", () => tray.destroy());
+  win.on("closed", () => {
+    offMenuSettings();
+    tray.destroy();
+  });
   void win.loadURL(MUSIC_URL);
 }
 
@@ -103,6 +141,8 @@ app.whenReady().then(() => {
   const settings = getSettings();
   applyLaunchAtLogin(settings.get("launchAtLogin"));
   settings.onChange("launchAtLogin", applyLaunchAtLogin);
+  setAppMenu();
+  onMenuSettingsChange(setAppMenu);
   createWindow();
   void showUpdateNoticeIfNewer().catch(() => {});
   app.on("activate", () => {
