@@ -1,0 +1,27 @@
+import { join } from "node:path";
+import { app, BrowserWindow } from "electron";
+import { MUSIC_URL, windowOptions } from "./window";
+
+function createWindow(): void {
+  // No `partition` is set, so the default session is used. It is persisted
+  // under the app's userData folder, which keeps the Google sign-in.
+  const win = new BrowserWindow({
+    ...windowOptions,
+    webPreferences: {
+      ...windowOptions.webPreferences,
+      preload: join(__dirname, "../preload/index.js"),
+    },
+  });
+  void win.loadURL(MUSIC_URL);
+}
+
+app.whenReady().then(() => {
+  createWindow();
+  app.on("activate", () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+  });
+});
+
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") app.quit();
+});

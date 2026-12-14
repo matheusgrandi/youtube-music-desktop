@@ -1,0 +1,6 @@
+{
+  "formatter": { "indentStyle": "space" },
+  "files": {
+    "includes": ["**", "!out", "!dist", "!node_modules", "!pnpm-lock.yaml"]
+  }
+}

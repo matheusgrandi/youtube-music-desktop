@@ -10,3 +10,21 @@ Planned for the first release:
 - Close to tray, launch at login, notifications on/off, remembered window size and position
 
 Work in progress: there is no release yet.
+
+## Development
+
+Requires Node.js 22+ and [pnpm](https://pnpm.io).
+
+| Task | Command |
+| --- | --- |
+| Install dependencies | `pnpm install` |
+| Run the app (opens music.youtube.com) | `pnpm dev` |
+| Build | `pnpm build` |
+| Lint | `pnpm lint` |
+| Format | `pnpm format` |
+| Typecheck | `pnpm typecheck` |
+| Unit tests | `pnpm test` |
+
+Linter and formatter: [Biome](https://biomejs.dev) (one tool for both). Tests use [Vitest](https://vitest.dev).
+
+The window uses Electron's default session, which is stored on disk, so a Google sign-in survives restarts.
