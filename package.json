@@ -10,7 +10,8 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "package": "electron-vite build && electron-builder --publish never"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
@@ -21,5 +22,10 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
+  },
+  "homepage": "https://github.com/matheusgrandi/youtube-music-desktop",
+  "author": {
+    "name": "YouTube Music Desktop contributors",
+    "email": "noreply@example.com"
   }
 }
